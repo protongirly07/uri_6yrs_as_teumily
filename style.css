@@ -1,0 +1,465 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #00030a;
+  font-family: 'Bodoni Moda', serif;
+  color: #ffffff;
+}
+
+#webgl-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+#lang-switcher {
+  position: absolute;
+  top: 1.8rem;
+  right: 2rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(2, 8, 20, 0.75);
+  padding: 0.5rem 1.2rem;
+  border-radius: 40px;
+  border: 1px solid rgba(0, 242, 254, 0.4);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 15px rgba(0, 162, 255, 0.25);
+}
+
+.lang-btn {
+  background: none;
+  border: none;
+  color: rgba(180, 225, 255, 0.5);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.lang-btn.active, .lang-btn:hover {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(4, 25, 49, 0.9);
+}
+
+.lang-divider {
+  color: rgba(0, 162, 255, 0.3);
+  font-size: 0.75rem;
+}
+
+#flash-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle, #e0f8ff 0%, #00f2fe 40%, #002266 100%);
+  opacity: 0; pointer-events: none; z-index: 100;
+  transition: opacity 0.4s ease; /* Fast transition */
+}
+
+/* HUD Overlay */
+#cinematic-hud {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6vh 0 6vh 0;
+  pointer-events: none;
+}
+
+.hud-text-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hud-line {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: #80d8ff;
+  text-shadow: 0 0 15px rgba(0, 242, 254, 0.7);
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  margin-bottom: 0.4rem;
+  font-weight: 300;
+}
+
+#hud-line-3 {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 2.4rem;
+  letter-spacing: 0.3em;
+  color: #ffffff;
+  text-shadow: 0 0 25px rgba(0, 242, 254, 1), 0 0 50px rgba(0, 102, 255, 0.8);
+  font-weight: 600;
+}
+
+#open-btn {
+  pointer-events: auto;
+  padding: 0.9rem 2.8rem;
+  background: rgba(0, 20, 60, 0.5);
+  border: 1px solid rgba(192, 220, 255, 0.8);
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  border-radius: 40px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 25px rgba(192, 220, 255, 0.4);
+}
+
+#open-btn:hover {
+  border-color: rgba(255, 255, 255, 1);
+  box-shadow: 0 0 35px rgba(255, 255, 255, 0.9), inset 0 0 15px rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(20px) scale(1.05);
+}
+
+.hud-line.show, #open-btn.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Envelope Container & Rising Animation */
+#envelope-wrapper {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  backdrop-filter: blur(12px);
+}
+
+#envelope-wrapper.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#envelope {
+  position: relative;
+  width: 90%;          /* Updated: scales down cleanly on smaller screens */
+  max-width: 520px;    /* Caps the width on desktop/laptops */
+  height: 320px;
+  background: #020c1f;
+  border: 1px solid rgba(6, 41, 79, 0.6);
+  border-radius: 12px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95), 0 0 50px rgba(0, 162, 255, 0.5);
+  perspective: 1000px;
+  overflow: hidden;
+  transform: translateY(120px) scale(0.4);
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.27);
+}
+
+#envelope-wrapper.visible #envelope {
+  transform: translateY(0) scale(1); /* Smoothly floats out of box */
+}
+
+#envelope.open {
+  overflow: visible;
+}
+
+.envelope-back {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(135deg, #031533 0%, #010612 100%);
+  border-radius: 12px;
+  z-index: 1;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 180px;
+  background: #041838;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.5s ease, z-index 0.2s ease;
+  z-index: 5;
+  border-top: 1px solid rgba(0, 242, 254, 0.7);
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+}
+
+.envelope-title {
+  font-family: 'Alex Brush', cursive;
+  font-size: 2.2rem;
+  color: #80f2fe;
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.8);
+}
+
+#wax-seal {
+  position: absolute;
+  top: 145px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 65px;
+  height: 65px;
+  background: radial-gradient(circle, #00f2fe 0%, #0055ff 70%, #001155 100%);
+  border-radius: 50%;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.9), inset 0 0 10px rgba(255, 255, 255, 0.8);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease;
+}
+
+#wax-seal:hover {
+  transform: translateX(-50%) scale(1.1);
+  box-shadow: 0 0 30px rgba(0, 242, 254, 1);
+}
+
+.seal-inner {
+  font-size: 1.6rem;
+}
+
+#envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+#envelope.open #wax-seal {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#postcard.letter-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#postcard {
+  position: absolute;
+  top: 10px; left: 15px; right: 15px; bottom: 10px;
+  background: rgba(2, 12, 30, 0.96);
+  border: 1px solid rgba(0, 242, 254, 0.7);
+  border-radius: 8px;
+  padding: 2rem;
+  z-index: 2;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#envelope.open #postcard {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-160px) scale(1.05);
+  z-index: 15;
+}
+
+.card-border {
+  position: absolute;
+  top: 10px; left: 10px; right: 10px; bottom: 10px;
+  border: 1px dashed rgba(0, 242, 254, 0.35);
+  pointer-events: none;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-header h2 {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 1.6rem;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.8);
+}
+
+.stamp {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid #00f2fe;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  color: #80d8ff;
+  letter-spacing: 0.1em;
+}
+
+.card-body {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: #d0f0ff;
+  font-weight: 300;
+  white-space: pre-wrap;
+  margin: 1rem 0;
+}
+
+body.lang-ko .card-body {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 0.85rem;
+}
+
+.card-footer {
+  text-align: right;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: #80f2fe;
+}
+/* Add to style.css */
+.meet-btn {
+  display: block;
+  margin: 24px auto 0 auto;
+  padding: 12px 32px;
+  background: linear-gradient(135deg, #0088ff, #0040aa);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 136, 255, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.meet-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(0, 168, 255, 0.8);
+}
+/* Button styling inside the letter card */
+.meet-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #0088ff, #0040aa);
+  color: #ffffff !important;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 136, 255, 0.4);
+}
+
+.meet-btn:hover {
+  box-shadow: 0 0 25px rgba(0, 168, 255, 0.8);
+  transform: translateY(-2px);
+}
+
+/* Utility Class for Hiding Elements */
+body, html {
+  width: 100%;
+  height: 100%;
+  height: 100dvh; /* Updated: fixes mobile browser address bar clipping */
+  overflow: hidden;
+  background-color: #00030a;
+  font-family: 'Bodoni Moda', serif;
+  color: #ffffff;
+}
+.hidden { display: none !important; }
+/* Ensure the outer wrapper allows absolute positioning relative to itself */
+#envelope-wrapper {
+  position: relative !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Position the button at the bottom of the outer card */
+.envelope-action-area {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 280px); /* Pushes the button 180px down into the circled area */
+  z-index: 9999;
+  width: 100%;
+  text-align: center;
+}
+
+.meet-btn {
+  display: inline-block;
+  padding: 10px 28px;
+  background: linear-gradient(135deg, #0088ff, #0040aa);
+  color: #ffffff !important;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 25px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  box-shadow: 0 0 20px rgba(0, 136, 255, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.meet-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(0, 168, 255, 0.9);
+}
+/* --- Mobile Responsive Fixes --- */
+@media screen and (max-width: 768px) {
+  #hud-line-3 {
+    font-size: 1.6rem;
+    letter-spacing: 0.15em;
+    text-align: center;
+    padding: 0 1rem;
+  }
+
+  .hud-line {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-align: center;
+    padding: 0 1rem;
+  }
+
+  #envelope {
+    height: 380px; 
+  }
+
+  #envelope.open #postcard {
+    transform: translateY(-110px) scale(1);
+  }
+
+  .card-header h2 {
+    font-size: 1.2rem;
+  }
+
+  .card-body {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    max-height: 150px;
+    overflow-y: auto;
+  }
+
+  .envelope-action-area {
+    transform: translate(-50%, 230px);
+  }
+}

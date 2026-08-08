@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TREASURE 6th Anniversary - Members Archive</title>
+  <link rel="stylesheet" href="../css/members.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Animated Galaxy & Particle Canvas -->
+  <canvas id="particle-canvas"></canvas>
+  <div id="ambient-glow" class="ambient-glow"></div>
+
+  <!-- Header Section with Language Switch -->
+  <header class="top-nav">
+    <div class="archive-title">TREASURE ARCHIVE</div>
+    <div class="lang-switch">
+      <button id="lang-en" class="lang-btn active">EN</button>
+      <span class="lang-divider">|</span>
+      <button id="lang-kr" class="lang-btn">KR</button>
+    </div>
+  </header>
+
+  <!-- Main Memory Album Container -->
+  <main class="album-container">
+    <div class="memory-card-wrapper" id="parallax-card">
+      <div class="glass-card" id="member-card">
+        
+        <!-- Member Studio/Archive Photo -->
+        <div class="photo-container">
+          <div class="photo-glow-ring"></div>
+          <img id="member-photo" src="../assets/images/members/hyunsuk.jpg" alt="TREASURE Member" class="floating-photo">
+        </div>
+
+        <!-- Information Content -->
+        <div class="info-content">
+          <div class="member-counter" id="member-counter">01 / 10</div>
+          <h1 id="member-name" class="member-name">CHOI HYUN SUK</h1>
+          <div class="silver-divider"></div>
+          <p id="member-message" class="member-message">"Always stay true to yourself and keep shining brightly. We're in this together through every chapter."</p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <footer class="bottom-nav">
+    <button id="prev-btn" class="nav-btn prev-btn" disabled>
+      <span class="btn-arrow">←</span> Previous
+    </button>
+    
+    <button id="next-btn" class="nav-btn next-btn">
+      Next <span class="btn-arrow">→</span>
+    </button>
+  </footer>
+
+  <script src="../js/members.js"></script>
+</body>
+</html>

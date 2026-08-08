@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our 6 Years Journey | Happy 6th Anniversary TREASURE</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../css/memories.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="memories-body">
+
+  <!-- Background Particle Canvas -->
+  <canvas id="star-canvas"></canvas>
+
+  <main class="memories-container">
+    
+    <!-- Intro Sequence Text -->
+    <div class="intro-sequence" id="intro-sequence">
+      <h1 class="intro-title fade-element" id="intro-line-1">6 Years Together</h1>
+      <p class="intro-sub fade-element" id="intro-line-2">Every stage... Every smile... Every unforgettable memory...</p>
+    </div>
+
+    <!-- Section 1: Video 1 (Memories) -->
+    <div class="video-section hidden" id="video-section-1">
+      <h2 class="video-title">Our 6 Years Journey</h2>
+      <div class="glass-video-frame">
+        <video id="memory-video" playsinline controls preload="auto">
+          <source src="https://res.cloudinary.com/qkvk3vwv/video/upload/v1786162410/memories_s1pqxi.mov" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <p class="video-credit">
+            Edited by<br>
+        <span>@bllyvic</span>
+      </p>
+    </div>
+
+    <!-- Transition Message Between Videos -->
+    <div class="transition-message hidden" id="transition-msg">
+      <p class="transition-text">"Some memories never fade..."</p>
+    </div>
+
+    <!-- Section 2: Video 2 (Thank You) -->
+    <div class="video-section hidden" id="video-section-2">
+      <h2 class="video-title">Thank You, TREASURE</h2>
+      <div class="glass-video-frame">
+        <video id="thanks-video" playsinline controls preload="auto">
+          <source src="https://res.cloudinary.com/qkvk3vwv/video/upload/v1786162487/thanks_p4hhr7.mov" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <p class="video-credit">
+              Edited by<br>
+        <span>@wtnb_haruru</span>
+      </p>
+    </div>
+
+    <!-- Section 3: Final Outro & Celebrate Button -->
+    <div class="outro-section hidden" id="outro-section">
+      <p class="outro-quote" id="outro-quote-1">Thank you for every unforgettable memory.</p>
+      <p class="outro-subtext" id="outro-quote-2">Let's celebrate our 6th Anniversary together.</p>
+      
+      <a href="cake.html" id="celebrate-btn" class="celebrate-btn hidden">
+        Celebrate Together →
+      </a>
+    </div>
+
+  </main>
+
+  <script src="../js/memories.js"></script>
+</body>
+</html>

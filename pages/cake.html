@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 6th Anniversary TREASURE & TEUME</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 30%, #0a1931 0%, #030712 60%, #010204 100%);
+      font-family: 'Raleway', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #ffffff;
+      transition: background 1.5s ease;
+    }
+
+    body.darkened {
+      background: radial-gradient(ellipse at 50% 30%, #02050a 0%, #000103 100%);
+    }
+
+    @keyframes screenShake {
+      0% { transform: translate(0, 0); }
+      20% { transform: translate(-4px, 4px); }
+      40% { transform: translate(4px, -3px); }
+      60% { transform: translate(-3px, -4px); }
+      80% { transform: translate(3px, 3px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    body.shake {
+      animation: screenShake 0.4s ease-in-out;
+    }
+
+    #galaxy-canvas, #celebration-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #galaxy-canvas { z-index: 1; }
+    #celebration-canvas { z-index: 100; }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      max-width: 800px;
+      padding: 20px;
+      opacity: 0;
+      transform: scale(0.96);
+      animation: fadeInPage 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transition: transform 3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .page-wrapper.zoom-in {
+      transform: scale(1.06);
+    }
+
+    @keyframes fadeInPage {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .text-header {
+      margin-bottom: 25px;
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .text-header.fade-out {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    .main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #ffffff;
+      margin-bottom: 8px;
+      text-shadow: 0 0 25px rgba(135, 206, 250, 0.4);
+    }
+
+    .sub-title {
+      font-size: clamp(0.95rem, 2vw, 1.25rem);
+      color: #93c5fd;
+      font-weight: 400;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+    }
+
+    .cake-section {
+      position: relative;
+      margin-top: 15px;
+      margin-bottom: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 260px;
+      height: 220px;
+      animation: floatCake 5s ease-in-out infinite;
+    }
+
+    @keyframes floatCake {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .cake-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.35) 0%, rgba(14, 116, 144, 0.12) 50%, transparent 75%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      filter: blur(20px);
+      transition: all 1s ease;
+    }
+
+    body.darkened .cake-glow {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.5) 0%, rgba(37, 99, 235, 0.2) 50%, transparent 80%);
+      width: 360px;
+      height: 360px;
+    }
+
+    /* Pure CSS Vector Cake Design */
+    .css-cake {
+      position: relative;
+      width: 220px;
+      height: 140px;
+      z-index: 2;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.6));
+      margin-top: 40px;
+    }
+
+    .cake-plate {
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 250px;
+      height: 16px;
+      background: linear-gradient(to bottom, #e2e8f0, #cbd5e1);
+      border-radius: 50%;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    }
+
+    .cake-layer-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 10px;
+      width: 200px;
+      height: 70px;
+      background: linear-gradient(135deg, #1e3a8a, #172554);
+      border-radius: 12px 12px 8px 8px;
+      border: 1px solid rgba(147, 197, 253, 0.3);
+    }
+
+    .cake-layer-top {
+      position: absolute;
+      bottom: 70px;
+      left: 35px;
+      width: 150px;
+      height: 55px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-radius: 12px 12px 6px 6px;
+      border: 1px solid rgba(147, 197, 253, 0.4);
+    }
+
+    .frosting-drip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 18px;
+      background: #e0f2fe;
+      border-radius: 12px 12px 10px 10px;
+      box-shadow: inset 0 -3px 6px rgba(0,0,0,0.15);
+    }
+
+    .frosting-drip-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 14px;
+      background: #e0f2fe;
+      border-radius: 12px 12px 8px 8px;
+      box-shadow: inset 0 -2px 5px rgba(0,0,0,0.15);
+    }
+
+    .cake-ribbon {
+      position: absolute;
+      top: 32px;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: #38bdf8;
+      opacity: 0.85;
+    }
+
+    .cake-ribbon-top {
+      position: absolute;
+      top: 24px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: #38bdf8;
+      opacity: 0.85;
+    }
+
+    /* Candles and Flames perfectly aligned inside this container */
+    .candles-wrapper {
+      position: absolute;
+      top: -35px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 130px;
+      height: 55px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .candle-unit {
+      position: relative;
+      width: 7px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .candle-body {
+      position: absolute;
+      bottom: 0;
+      width: 7px;
+      height: 32px;
+      background: linear-gradient(to right, #ffffff, #bae6fd, #7dd3fc);
+      border-radius: 3px;
+    }
+
+    .candle-flame {
+      position: absolute;
+      top: 0;
+      width: 10px;
+      height: 20px;
+      background: radial-gradient(circle at 50% 70%, #ffffff 0%, #bae6fd 40%, #38bdf8 80%);
+      border-radius: 50% 50% 20% 20%;
+      box-shadow: 0 0 12px #38bdf8, 0 0 20px rgba(56, 189, 248, 0.8);
+      animation: flicker 0.2s infinite alternate ease-in-out;
+      transform-origin: bottom center;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-4deg) translateX(0); opacity: 0.9; }
+      100% { transform: scale(1.15) rotate(4deg) translateX(1px); opacity: 1; }
+    }
+
+    .candle-flame.shaking {
+      animation: flameShake 0.1s infinite alternate ease-in-out !important;
+    }
+
+    @keyframes flameShake {
+      0% { transform: translateX(-3px) rotate(-10deg) scale(0.9); }
+      100% { transform: translateX(3px) rotate(10deg) scale(1.1); }
+    }
+
+    .candle-flame.extinguished {
+      transform: scale(0);
+      opacity: 0;
+      box-shadow: none;
+      animation: none;
+    }
+
+    .smoke-puff {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(3px);
+      animation: riseSmoke 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+      z-index: 20;
+    }
+
+    @keyframes riseSmoke {
+      0% { transform: translateY(0) scale(0.5); opacity: 0.8; }
+      100% { transform: translateY(-45px) scale(2.5); opacity: 0; }
+    }
+
+    .interactive-area {
+      min-height: 130px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      margin-top: 25px;
+    }
+
+    .action-btn {
+      padding: 15px 42px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+      color: #ffffff;
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(37, 99, 235, 0.4);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .action-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 0 45px rgba(56, 189, 248, 0.7);
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    }
+
+    .action-btn.hidden {
+      display: none;
+    }
+
+    .celebration-message-area {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .celebration-message-area.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .celebration-message-area.hidden {
+      display: none;
+    }
+
+    .anniversary-title-final {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+
+    .anniversary-group-final {
+      font-size: 1.1rem;
+      color: #93c5fd;
+      letter-spacing: 4px;
+      margin-bottom: 15px;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .dedication-quote {
+      font-size: 1.1rem;
+      font-style: italic;
+      color: #e0f2fe;
+      margin-bottom: 8px;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    .dedication-subquote {
+      font-size: 0.95rem;
+      color: #bae6fd;
+      margin-bottom: 22px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="galaxy-canvas"></canvas>
+  <canvas id="celebration-canvas"></canvas>
+
+  <div class="page-wrapper" id="page-wrapper">
+    
+    <div class="text-header" id="text-header">
+      <h1 class="main-title">Happy 6th Anniversary</h1>
+      <h2 class="sub-title">TREASURE &times; TEUME</h2>
+    </div>
+
+    <div class="cake-section" id="cake-section">
+      <div class="cake-glow"></div>
+      
+      <!-- Custom Pure CSS Cake Design with fixed aligned candles & flames -->
+      <div class="css-cake">
+        <div class="cake-plate"></div>
+        <div class="cake-layer-bottom">
+          <div class="frosting-drip"></div>
+          <div class="cake-ribbon"></div>
+        </div>
+        <div class="cake-layer-top">
+          <div class="frosting-drip-top"></div>
+          <div class="cake-ribbon-top"></div>
+        </div>
+
+        <div class="candles-wrapper" id="candles-wrapper">
+          <div class="candle-unit">
+            <div class="candle-flame" id="flame-0"></div>
+            <div class="candle-body"></div>
+          </div>
+          <div class="candle-unit">
+            <div class="candle-flame" id="flame-1"></div>
+            <div class="candle-body"></div>
+          </div>
+          <div class="candle-unit">
+            <div class="candle-flame" id="flame-2"></div>
+            <div class="candle-body"></div>
+          </div>
+          <div class="candle-unit">
+            <div class="candle-flame" id="flame-3"></div>
+            <div class="candle-body"></div>
+          </div>
+          <div class="candle-unit">
+            <div class="candle-flame" id="flame-4"></div>
+            <div class="candle-body"></div>
+          </div>
+          <div class="candle-unit">
+            <div class="candle-flame" id="flame-5"></div>
+            <div class="candle-body"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="interactive-area">
+      <button id="blow-btn" class="action-btn">
+        🎂 Blow Out The Candles
+      </button>
+
+      <div id="celebration-message-area" class="celebration-message-area hidden">
+        <h2 class="anniversary-title-final">Happy 6th Anniversary</h2>
+        <h3 class="anniversary-group-final">TREASURE</h3>
+        <p class="dedication-quote">"Thank you for six unforgettable years."</p>
+        <p class="dedication-subquote">Let's continue making beautiful memories together.</p>
+        <a href="ending.html" id="continue-btn" class="action-btn" style="text-decoration: none; display: inline-block;">
+          Continue →
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const galaxyCanvas = document.getElementById('galaxy-canvas');
+    const gCtx = galaxyCanvas.getContext('2d');
+    let gWidth, gHeight, stars = [];
+
+    function resizeGalaxy() {
+      gWidth = galaxyCanvas.width = window.innerWidth;
+      gHeight = galaxyCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeGalaxy);
+    resizeGalaxy();
+
+    for (let i = 0; i < 120; i++) {
+      stars.push({
+        x: Math.random() * gWidth,
+        y: Math.random() * gHeight,
+        size: Math.random() * 2.2 + 0.3,
+        speedY: -(Math.random() * 0.2 + 0.04),
+        opacity: Math.random() * 0.7 + 0.3
+      });
+    }
+
+    function animateGalaxy() {
+      gCtx.clearRect(0, 0, gWidth, gHeight);
+      stars.forEach(s => {
+        s.y += s.speedY;
+        if (s.y < 0) { s.y = gHeight; s.x = Math.random() * gWidth; }
+        gCtx.fillStyle = `rgba(147, 197, 253, ${s.opacity})`;
+        gCtx.beginPath();
+        gCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        gCtx.fill();
+      });
+      requestAnimationFrame(animateGalaxy);
+    }
+    animateGalaxy();
+
+    const blowAudio = new Audio('assets/audio/blow.mp3');
+    const confettiAudio = new Audio('assets/audio/confetti.mp3');
+    const fireworksAudio = new Audio('assets/audio/fireworks.mp3');
+    const celebrationAudio = new Audio('assets/audio/celebration.mp3');
+    celebrationAudio.loop = true;
+
+    function fadeOutAudio(audioElement, duration = 1000) {
+      if (!audioElement || audioElement.paused) return;
+      let stepTime = 50;
+      let steps = duration / stepTime;
+      let volumeStep = audioElement.volume / steps;
+      let timer = setInterval(() => {
+        if (audioElement.volume > volumeStep) {
+          audioElement.volume -= volumeStep;
+        } else {
+          audioElement.volume = 0;
+          audioElement.pause();
+          clearInterval(timer);
+        }
+      }, stepTime);
+    }
+
+    const celebCanvas = document.getElementById('celebration-canvas');
+    const cCtx = celebCanvas.getContext('2d');
+    let cWidth, cHeight, particles = [];
+    let isCelebrating = false;
+
+    const confColors = ['#00a2ff', '#38bdf8', '#93c5fd', '#ffffff', '#e0f2fe', '#ffd700', '#60a5fa', '#1e40af'];
+
+    function resizeCelebration() {
+      cWidth = celebCanvas.width = window.innerWidth;
+      cHeight = celebCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCelebration);
+    resizeCelebration();
+
+    function spawnFireworksCluster() {
+      const x = Math.random() * (cWidth * 0.7) + (cWidth * 0.15);
+      const y = Math.random() * (cHeight * 0.45) + (cHeight * 0.15);
+      const count = 130;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 15 + 4;
+        particles.push({
+          x: x,
+          y: y,
+          size: Math.random() * 5 + 2.5,
+          color: confColors[Math.floor(Math.random() * confColors.length)],
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          gravity: 0.16,
+          alpha: 1,
+          decay: Math.random() * 0.009 + 0.004
+        });
+      }
+    }
+
+    function addContinuousRain() {
+      if (!isCelebrating) return;
+      for (let i = 0; i < 5; i++) {
+        particles.push({
+          x: Math.random() * cWidth,
+          y: -10,
+          size: Math.random() * 6 + 2.5,
+          color: confColors[Math.floor(Math.random() * confColors.length)],
+          vx: (Math.random() - 0.5) * 3,
+          vy: Math.random() * 4 + 3.5,
+          gravity: 0.07,
+          alpha: 1,
+          decay: 0.0018,
+          isRain: true
+        });
+      }
+    }
+
+    function animateCelebration() {
+      cCtx.clearRect(0, 0, cWidth, cHeight);
+
+      if (isCelebrating && Math.random() < 0.16) {
+        spawnFireworksCluster();
+      }
+      if (isCelebrating) {
+        addContinuousRain();
+      }
+
+      particles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (!p.isRain) {
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+        }
+        p.vy += p.gravity;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0 || p.y > cHeight + 20) {
+          particles.splice(index, 1);
+          return;
+        }
+
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.alpha);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(p.x, p.y, p.size, p.size);
+        cCtx.restore();
+      });
+
+      requestAnimationFrame(animateCelebration);
+    }
+    animateCelebration();
+
+    const blowBtn = document.getElementById('blow-btn');
+    const flames = document.querySelectorAll('.candle-flame');
+    const candlesWrapper = document.getElementById('candles-wrapper');
+    const body = document.body;
+    const pageWrapper = document.getElementById('page-wrapper');
+    const titleHeader = document.getElementById('text-header');
+    const celebrationMsg = document.getElementById('celebration-message-area');
+
+    function createSmoke(flameElement) {
+      const rect = flameElement.getBoundingClientRect();
+      const parentRect = candlesWrapper.getBoundingClientRect();
+      const smoke = document.createElement('div');
+      smoke.className = 'smoke-puff';
+      smoke.style.left = (rect.left - parentRect.left + 1) + 'px';
+      smoke.style.top = (rect.top - parentRect.top) + 'px';
+      candlesWrapper.appendChild(smoke);
+      setTimeout(() => smoke.remove(), 1200);
+    }
+
+    blowBtn.addEventListener('click', () => {
+      blowBtn.classList.add('hidden');
+      
+      blowAudio.play().catch(e => console.log("Blow audio blocked", e));
+
+      // Step 1: All candle flames begin shaking
+      flames.forEach(flame => flame.classList.add('shaking'));
+
+      // Step 2: One by one they go out with smoke rising
+      flames.forEach((flame, index) => {
+        setTimeout(() => {
+          flame.classList.remove('shaking');
+          createSmoke(flame);
+          flame.classList.add('extinguished');
+        }, 450 + (index * 160));
+      });
+
+      // Step 3: Screen becomes slightly darker
+      setTimeout(() => {
+        body.classList.add('darkened');
+        titleHeader.classList.add('fade-out');
+      }, 1400);
+
+      // Step 4: 1 second of silence / pause, then BOOM!
+      setTimeout(() => {
+        isCelebrating = true;
+        body.classList.add('shake');
+        pageWrapper.classList.add('zoom-in');
+        setTimeout(() => body.classList.remove('shake'), 400);
+
+        confettiAudio.play().catch(e => {});
+        fireworksAudio.play().catch(e => {});
+        celebrationAudio.volume = 0.8;
+        celebrationAudio.play().catch(e => {});
+
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => spawnFireworksCluster(), i * 180);
+        }
+
+        setTimeout(() => {
+          celebrationMsg.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            celebrationMsg.classList.add('visible');
+          });
+        }, 600);
+
+      }, 2600);
+    });
+
+    const continueBtn = document.getElementById('continue-btn');
+    continueBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      fadeOutAudio(celebrationAudio, 1000);
+      setTimeout(() => {
+        window.location.href = 'ending.html';
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

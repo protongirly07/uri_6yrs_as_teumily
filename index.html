@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 6th Anniversary TREASURE</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Canvas Background -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- Language Switcher -->
+  <div id="lang-switcher">
+    <button class="lang-btn active" data-lang="en">EN</button>
+    <span class="lang-divider">|</span>
+    <button class="lang-btn" data-lang="ko">KR</button>
+  </div>
+
+  <div id="flash-overlay"></div>
+
+  <!-- HUD Container -->
+  <div id="cinematic-hud">
+    <div class="hud-text-group">
+      <div class="hud-line" id="hud-line-1">A special moment</div>
+      <div class="hud-line" id="hud-line-2">Created with love</div>
+      <div class="hud-line" id="hud-line-3">FOR TREASURE</div>
+      <div class="hud-line" id="hud-line-4">Happy 6th Anniversary</div>
+    </div>
+    <button id="open-btn">Open Your Gift</button>
+  </div>
+
+  <!-- Interactive Envelope Container -->
+  <div id="envelope-wrapper" class="hidden">
+    
+    <div id="envelope" class="closed">
+      <div class="envelope-back"></div>
+      
+      <!-- Letter Inside Envelope -->
+      <div id="postcard" class="letter-hidden">
+        <div class="card-border"></div>
+        <div class="card-header">
+          <span class="stamp">6yrs 2gether</span>
+          <h2 id="card-dear">Dear TREASURE,</h2>
+        </div>
+        <div id="typewriter-text" class="card-body"></div>
+        <div class="card-footer">
+          <span>FOR TREASURE, FROM TEUME 💎</span>
+        </div>
+
+        <!-- MEET TREASURE BUTTON PLACED AT BOTTOM OF POSTCARD -->
+        <div class="envelope-action-area">
+  <a href="pages/member.html" id="meet-btn" class="meet-btn">
+    luv Message for Uri TREASURE →
+  </a>
+</div>
+      </div>
+
+      <div class="envelope-flap">
+        <span class="envelope-title">Open This</span>
+      </div>
+      
+      <div id="wax-seal">
+        <div class="seal-inner">💎</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
